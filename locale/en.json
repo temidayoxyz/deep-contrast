@@ -1,0 +1,7 @@
+{
+  "meta": {
+    "title": "Deep Contrast",
+    "description": "A restrained, high-contrast light and dark theme for DeepSeek Harness: one deliberate palette in both modes, WCAG-tested text contrast, a single indigo accent, and a sidebar toggle that flips the active scheme.",
+    "detail": "docs/DETAIL.md"
+  }
+}

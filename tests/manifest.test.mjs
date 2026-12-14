@@ -30,6 +30,16 @@ describe('package manifest', () => {
     assert.equal(pkg.exports['./client'], './lib/client/index.js')
   })
 
+  test('bundle meta and detail document are present and shipped', () => {
+    const locale = readJson('../locale/en.json')
+    assert.equal(locale.meta.title, 'Deep Contrast')
+    assert.ok(locale.meta.description.length > 40)
+    assert.equal(locale.meta.detail, 'docs/DETAIL.md')
+    assert.ok(existsSync(new URL('../docs/DETAIL.md', import.meta.url)))
+    assert.ok(pkg.files.includes('locale/en.json'))
+    assert.ok(pkg.files.includes('docs/DETAIL.md'))
+  })
+
   test('checker scripts are wired', () => {
     for (const script of ['build', 'typecheck', 'test']) {
       assert.equal(typeof pkg.scripts?.[script], 'string', script)

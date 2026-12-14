@@ -19,6 +19,8 @@
     "lib/client",
     "cordis.patch.yml",
     "icon.svg",
+    "locale/en.json",
+    "docs/DETAIL.md",
     "README.md",
     "LICENSE"
   ],
