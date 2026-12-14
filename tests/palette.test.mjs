@@ -113,6 +113,10 @@ describe('token overrides', () => {
       light: lightPalette.accent,
       dark: darkPalette.accent,
     })
+    assert.deepEqual(TOKEN_OVERRIDES['--dsw-alias-state-idle-primary'], {
+      light: lightPalette.stateIdle,
+      dark: darkPalette.stateIdle,
+    })
   })
 })
 

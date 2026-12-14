@@ -122,6 +122,8 @@ export interface Palette {
   warnSoft: string
   warnTint: string
   warnLabel: string
+  /* Idle state indicator (quiet presence/activity dots). */
+  stateIdle: string
   /* Business tint: harness-branded highlight washes (the business accent
      itself is the shared accent). */
   businessTint: string
@@ -232,6 +234,7 @@ export const lightPalette: Palette = {
   warnSoft: '#4e2c00',
   warnTint: '#fcf7be',
   warnLabel: '#603700',
+  stateIdle: '#59636e',
   businessTint: '#dff7ff',
 
   sidebarFill: '#eff2f5',
@@ -338,6 +341,7 @@ export const darkPalette: Palette = {
   warnSoft: '#f7c843',
   warnTint: '#3a2d10',
   warnLabel: '#fbd669',
+  stateIdle: '#9198a1',
   businessTint: '#151b23',
 
   sidebarFill: '#010409',

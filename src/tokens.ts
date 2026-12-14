@@ -98,6 +98,7 @@ const TOKEN_ROLES: { readonly [K in keyof Palette]: readonly string[] } = {
   warnSoft: ['--dsw-alias-state-warn-secondary'],
   warnTint: ['--dsw-alias-state-warn-tertiary'],
   warnLabel: ['--dsw-alias-state-warn-label'],
+  stateIdle: ['--dsw-alias-state-idle-primary'],
   businessTint: ['--dsw-alias-state-business-tertiary'],
 
   sidebarFill: ['--dsw-specific-sidebar-fill'],
