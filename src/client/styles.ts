@@ -29,6 +29,9 @@ export const TOGGLE_STYLES = `
   background: var(--dsw-alias-interactive-bg-hover);
   color: var(--dsw-alias-label-primary);
 }
+.dc-toggle:active {
+  background: var(--dsw-alias-interactive-bg-active);
+}
 .dc-toggle:focus-visible {
   outline: 2px solid var(--dsw-alias-button-ghost-active-border);
   outline-offset: 1px;
@@ -52,5 +55,8 @@ export const TOGGLE_STYLES = `
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
+}
+@media (prefers-reduced-motion: reduce) {
+  .dc-toggle { transition: none; }
 }
 `
