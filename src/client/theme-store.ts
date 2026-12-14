@@ -14,18 +14,22 @@ export interface ThemeStore {
 }
 
 /**
- * Bind one store to the runtime. The `theme/change` subscription lives for
- * the plugin lifetime — `apply` releases it through `ctx.effect`, so the
- * returned disposer here only manages the component-side listener set.
+ * Bind one store to the runtime. The `theme/change` subscription is owned by
+ * a `ctx.effect`, so plugin disposal unsubscribes it with the rest of the
+ * plugin lifetime; the store's own disposer only manages the component-side
+ * listener set.
  * @param theme - the Harness theme runtime from the client context.
  * @param ctx - context carrying the `theme/change` event.
  * @returns the store.
  */
 export function bindThemeStore(theme: ThemeRuntime, ctx: ClientContextLike): ThemeStore {
   const listeners = new Set<() => void>()
-  ctx.on('theme/change', () => {
-    for (const listener of [...listeners]) listener()
-  })
+  ctx.effect(
+    () => ctx.on('theme/change', () => {
+      for (const listener of [...listeners]) listener()
+    }),
+    'deep-contrast: theme change bridge',
+  )
   return {
     subscribe(listener: () => void): () => void {
       listeners.add(listener)
