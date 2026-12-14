@@ -1,6 +1,6 @@
 {
   "name": "dsh-deep-contrast",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Deep Contrast — a restrained high-contrast light/dark theme for DeepSeek Harness",
   "license": "MIT",
   "engines": {
