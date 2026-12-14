@@ -42,23 +42,12 @@ Deep Contrast recolors through the Harness's semantic alias layer only, so every
 
 ## Install
 
-Inside any DeepSeek Harness checkout:
+In the Harness web UI, open **Plugins → Add plugin** and install this
+repository (or a local clone of it). Then (re)start the web UI if prompted —
+the palette layer applies on the next load, and removing/disabling the
+bundle restores the stock palette without a restart.
 
-```sh
-pnpm dsh plugin --profile web add github:temidayoxyz/deep-contrast
-```
-
-Then start (or restart) the web UI:
-
-```sh
-pnpm dsh web
-```
-
-That's it — the plugin is self-contained: no configuration, no extra tooling, nothing else to install. Removing it restores the stock palette:
-
-```sh
-pnpm dsh plugin --profile web remove dsh-deep-contrast
-```
+That's it — the plugin is self-contained: no configuration, no extra tooling, nothing else to install.
 
 ## Switching themes
 
@@ -78,6 +67,7 @@ None. Deep Contrast is intentionally a pure palette. To tune it, fork and edit o
 pnpm install      # dev dependencies: tsdown, typescript, react types
 pnpm build        # build lib/ (host entry + browser client bundle)
 pnpm typecheck    # tsc --noEmit
+pnpm test         # contrast commitments, token integrity, locale parity
 ```
 
 Layout:
@@ -102,6 +92,22 @@ To try changes against a running Harness:
 pnpm build
 pnpm dsh web --patch D:/path/to/deep-contrast/cordis.patch.yml --no-open
 ```
+
+## Testing
+
+`pnpm test` encodes the design rules above as executable checks: role parity
+between the palettes, WCAG contrast ratios for every reading-text pair
+(primary ≥ 15:1, secondary ≥ 8:1, everything else ≥ 4.5:1 — including text on
+accent fills and syntax tokens on the code block), token-override integrity
+(every token carries both a light and a dark value), and en/zh key parity.
+Palette changes that break a commitment fail the suite before they ship.
+
+## Limitations
+
+- Only host-registered `--dsw-*` / `--shiki-*` tokens are recolored; any
+  component carrying its own literal colors keeps them.
+- The toggle flips the active scheme; it is not a separate theme-system
+  switcher — Settings → Appearance remains the authority.
 
 ## Contributing
 
