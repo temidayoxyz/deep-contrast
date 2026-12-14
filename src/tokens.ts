@@ -12,8 +12,8 @@
  *
  * @module dsh-deep-contrast/tokens
  */
-import type { ThemeTokenOverrides } from './harness-types.js'
-import { darkPalette, lightPalette, type Palette } from './palette.js'
+import type { ThemeTokenOverrides } from './harness-types.ts'
+import { darkPalette, lightPalette, type Palette } from './palette.ts'
 
 /** One Harness `--dsw-*` token vocabulary name driven by a Deep Contrast role. */
 const TOKEN_ROLES: { readonly [K in keyof Palette]: readonly string[] } = {

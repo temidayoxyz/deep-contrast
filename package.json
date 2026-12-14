@@ -53,7 +53,8 @@
   "scripts": {
     "build": "tsdown",
     "prepare": "tsdown",
-    "typecheck": "tsc --noEmit"
+    "typecheck": "tsc --noEmit",
+    "test": "node --test tests/palette.test.mjs"
   },
   "peerDependencies": {
     "react": ">=18"
