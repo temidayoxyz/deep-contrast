@@ -24,8 +24,14 @@ export interface ThemeStore {
  */
 export function bindThemeStore(theme: ThemeRuntime, ctx: ClientContextLike): ThemeStore {
   const listeners = new Set<() => void>()
+  // Cache the snapshot: `useSyncExternalStore` requires getSnapshot to return
+  // the same reference until something actually changes, and the runtime may
+  // mint a fresh object per call. The bridge refreshes the cache from the
+  // event that already carries the new snapshot.
+  let snapshot: ThemeSnapshot = theme.getTheme()
   ctx.effect(
-    () => ctx.on('theme/change', () => {
+    () => ctx.on('theme/change', (next) => {
+      snapshot = next ?? theme.getTheme()
       for (const listener of [...listeners]) listener()
     }),
     'deep-contrast: theme change bridge',
@@ -35,6 +41,6 @@ export function bindThemeStore(theme: ThemeRuntime, ctx: ClientContextLike): The
       listeners.add(listener)
       return () => { listeners.delete(listener) }
     },
-    getSnapshot: () => theme.getTheme(),
+    getSnapshot: () => snapshot,
   }
 }
