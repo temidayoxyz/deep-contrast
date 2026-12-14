@@ -3,6 +3,9 @@
   "version": "0.1.0",
   "description": "Deep Contrast — a restrained high-contrast light/dark theme for DeepSeek Harness",
   "license": "MIT",
+  "engines": {
+    "dsh": "^0.3.0-rc.2"
+  },
   "type": "module",
   "main": "lib/index.js",
   "exports": {
@@ -54,7 +57,7 @@
     "build": "tsdown",
     "prepare": "tsdown",
     "typecheck": "tsc --noEmit",
-    "test": "node --test tests/palette.test.mjs"
+    "test": "node --test tests/palette.test.mjs tests/manifest.test.mjs"
   },
   "peerDependencies": {
     "react": ">=18"
