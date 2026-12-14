@@ -287,7 +287,9 @@ export const darkPalette: Palette = {
   textCaption: '#9198a1',
   textDimmedFill: '#212830',
   textPrimarySoft: '#b7bdc8',
-  textOnAccent: '#ffffff',
+  /* Ink, not white: the lifted dark-mode accent is light enough that white
+     text on it measured only 2.07:1; ink clears AA on accent and hover. */
+  textOnAccent: '#010409',
   textInverted: '#131a2a',
   textBlueTinted: '#74b9ff',
 
