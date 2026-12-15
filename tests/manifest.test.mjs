@@ -36,7 +36,7 @@ describe('package manifest', () => {
     assert.ok(locale.meta.description.length > 40)
     assert.equal(locale.meta.detail, 'docs/DETAIL.md')
     assert.ok(existsSync(new URL('../docs/DETAIL.md', import.meta.url)))
-    assert.ok(pkg.files.includes('locale/en.json'))
+    assert.ok(pkg.files.includes('locale/*.json'))
     assert.ok(pkg.files.includes('docs/DETAIL.md'))
   })
 
